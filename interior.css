@@ -23,7 +23,7 @@
 .arch-crest { position: absolute; z-index: 3; top: -23px; left: 50%; width: 23px; height: 28px; transform: translateX(-50%); }
 .arch-crest svg { width: 100%; height: 100%; fill: #2b1921; stroke: #c5a16d; stroke-width: 1; }
 .arched-portrait figcaption { position: absolute; bottom: 0; inset-inline: 0; padding: 75px 19px 27px; background: linear-gradient(transparent,#160e17dc 70%,#160e17f7); text-align: center; }
-.arched-portrait figcaption > span { font-size: 8px; letter-spacing: .19em; color: #d0af80; }
+.arched-portrait figcaption > span { font-size: 8px; letter-spacing: .19em; color: #f0d9b0; }
 .arched-portrait figcaption > p { margin-top: 10px; font: 29px/1.08 var(--serif); }
 .interior-copy { min-width: 0; animation: room-arrival .7s ease .08s both; }
 .interior-copy > .eyebrow { font-size: 10px; letter-spacing: .22em; margin-bottom: 19px; }

@@ -14,12 +14,12 @@
   <meta property="og:url" content="https://karmakaze.keymanagements.org/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts.css?v=1">
   <link rel="stylesheet" href="styles.css?v=2">
   <script src="main.js?v=2" defer></script>
   <script src="web.js?v=1" defer></script>
+  <link rel="stylesheet" href="km-consent.css?v=1">
+  <script src="km-consent.js?v=1" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -78,7 +78,7 @@
     <section class="contact section" id="find" aria-labelledby="contact-title"><span id="services" class="anchor-alias"></span>
       <div class="contact-copy"><p class="eyebrow">04 / A new thread</p><h2 id="contact-title">Something<br>on your <em>mind?</em></h2><p>A character without a voice.<br>A story waiting to be written.<br>A beautifully strange idea.</p><p class="contact-invitation">Let’s see where it goes.</p><a class="management-link" href="https://keymanagements.org/">Represented by Key Managements <span aria-hidden="true">↗</span></a></div>
       <div class="contact-panel"><div class="panel-heading"><span class="eyebrow">Work with Karmakaze</span><svg aria-hidden="true"><use href="#web"/></svg></div><p>Tell management a little about your project. Availability, scope, and rates are confirmed individually.</p>
-        <form id="enquiry-form"><label for="project-type">I’m interested in</label><select id="project-type" name="project"><option>Voice acting &amp; narration</option><option>Original scriptwriting</option><option>Creative collaboration</option><option>Something else</option></select><label for="project-brief">The idea <span>(optional)</span></label><textarea id="project-brief" name="brief" rows="3" maxlength="3000" placeholder="A little about the story, the mood, and your timeline…"></textarea><button class="button light" type="submit">Compose an enquiry <svg aria-hidden="true"><use href="#diagonal"/></svg></button><p class="form-note">Opens your email app with a draft. Nothing is sent automatically.</p></form>
+        <form id="enquiry-form"><label for="project-type">I’m interested in</label><select id="project-type" name="project"><option>Voice acting &amp; narration</option><option>Original scriptwriting</option><option>Creative collaboration</option><option>Something else</option></select><label for="project-brief">The idea <span>(optional)</span></label><textarea id="project-brief" name="brief" rows="3" maxlength="3000" placeholder="A little about the story, the mood, and your timeline…"></textarea><button class="button light" type="submit">Compose an enquiry <svg aria-hidden="true"><use href="#diagonal"/></svg></button><p class="form-note">Opens your email app with a draft. Nothing is sent automatically.</p><p class="form-note">If you send the email, your details are used only to reply to your enquiry. See the <a class="km-note-link" href="https://keymanagements.org/privacy/">Privacy Policy</a>.</p></form>
         <div class="direct-contact"><a href="mailto:ksodonnell1998@icloud.com">Email management directly <span aria-hidden="true">↗</span></a><button type="button" class="copy-email" hidden>Copy email</button></div><p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
         <noscript><style>#enquiry-form{display:none}</style><p>Send your project details to <a href="mailto:ksodonnell1998@icloud.com">management by email</a>.</p></noscript>
       </div>
@@ -86,5 +86,6 @@
     <section class="closing" aria-label="Closing note"><svg aria-hidden="true"><use href="#star"/></svg><p>Sweet dreams.<br><em>Or don’t.</em></p><a href="#top" aria-label="Back to top">↑</a></section>
   </main>
   <footer class="site-footer"><a class="brand" href="#top">Karmakaze<span class="brand-dot">.</span></a><span>© 2026 Karmakaze</span><a href="https://keymanagements.org/">A Key Managements talent <span aria-hidden="true">↗</span></a></footer>
+<section class="km-legal" aria-label="Legal information"><ul><li><a href="https://keymanagements.org/privacy/">Privacy Policy</a></li><li><a href="https://keymanagements.org/terms/">Terms and Conditions</a></li><li><a href="https://keymanagements.org/cookies/">Cookies Policy</a></li><li><a href="https://keymanagements.org/refunds/">Refund Policy</a></li><li><a href="https://keymanagements.org/accessibility/">Accessibility</a></li><li><button type="button" data-km-consent-open>Cookie settings</button></li></ul><p>Key Managements is an independent voice-talent management service based in the United Arab Emirates. Contact: <a href="mailto:key.devs.key@gmail.com">key.devs.key@gmail.com</a></p><p>© 2026 Key Managements and the talent shown. All rights reserved. Artwork, images and text on this site may not be copied or reused without permission.</p></section>
 </body>
 </html>

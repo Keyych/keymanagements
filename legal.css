@@ -1,0 +1,24 @@
+/* Policy and statement pages. */
+.interior-page .legal-doc { width: calc(100% - 32px); max-width: 800px; margin-block: 48px 64px; padding: 44px 48px 52px; background: #140d14f2; border: 1px solid #b88a5638; }
+.legal-doc h1 { font-size: clamp(44px, 6vw, 64px); line-height: 1.05; letter-spacing: -.03em; margin-block: 14px 10px; }
+.legal-doc h2 { font-size: 30px; margin-block: 44px 12px; }
+.legal-doc h3 { font-family: var(--sans); font-size: 17px; font-weight: 600; letter-spacing: 0; margin-block: 24px 6px; color: var(--ink); }
+.legal-doc p, .legal-doc li { color: var(--ink); font-size: 17px; line-height: 1.7; }
+.legal-doc p + p { margin-top: 14px; }
+.legal-doc ul { margin: 12px 0 0; padding-left: 22px; }
+.legal-doc li + li { margin-top: 10px; }
+.legal-doc a { color: #f0d9b0; text-decoration: underline; text-underline-offset: 3px; }
+.legal-doc a:hover { color: #fff; }
+.legal-doc .eyebrow { color: var(--accent); }
+.legal-updated { color: var(--muted) !important; font-size: 15px !important; }
+.legal-lead { margin-top: 26px; font-size: 19px !important; }
+.legal-table { overflow-x: auto; margin-block: 16px; border: 1px solid #b88a5666; }
+.legal-table:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.legal-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.legal-table th, .legal-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid #b88a5640; color: var(--ink); }
+.legal-table th { font-weight: 600; background: #0c090d80; }
+.legal-table td:first-child { overflow-wrap: anywhere; }
+.legal-button { min-height: 48px; padding: 10px 20px; border: 2px solid var(--accent); border-radius: 4px; background: var(--accent); color: #110d11; font: 600 15px var(--sans); }
+.legal-button:hover { background: #f0d9b0; border-color: #f0d9b0; }
+.legal-back { margin-top: 48px !important; }
+@media (max-width: 800px) { .interior-page .legal-doc { margin-block: 20px 36px; padding: 28px 20px 36px; } .legal-doc h2 { font-size: 26px; } }

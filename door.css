@@ -113,7 +113,7 @@
 .entrance[data-state="opening"] .closed-prompt, .entrance[data-state="open"] .closed-prompt, .entrance[data-state="opening"] .door-instruction, .entrance[data-state="open"] .door-instruction, .entrance[data-state="open"] .skip-animation { display: none; }
 .entrance[data-state="opening"] .open-prompt, .entrance[data-state="open"] .open-prompt { display: block; }
 .portal-ready .entrance[data-state="open"] .replay-door { display: flex; }
-.portal-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 10px 4% 20px; position: relative; font-size: 8px; letter-spacing: .14em; color: #b29a9f; }
+.portal-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 10px 4% 20px; position: relative; font-size: 8px; letter-spacing: .14em; color: #e4d6d8; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (min-width: 1200px) and (min-height: 850px) { .door-inside { padding-inline: 30px; }.inner-heading { margin-bottom: 22px; }.inner-heading h2 { font-size: 43px; }.door-link { padding-block: 23px; }.door-link strong { font-size: 32px; }.door-link small { font-size: 12px; }.inner-heading > p { font-size: 8px; }.inner-signature { margin-top: 25px; } }
 @media (max-width: 1000px) { .portal-page { --door-h: clamp(380px,calc(100svh - 292px),510px); }.sconce-left { left: 9%; }.sconce-right { right: 9%; }.wall-panel-left { left: -2%; }.wall-panel-right { right: -2%; }.doorway { perspective: 2200px; }.door-leaf { transform: rotateY(-160deg); } }
