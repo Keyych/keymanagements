@@ -181,3 +181,10 @@ a.link:focus-visible { outline: 3px solid var(--blood); outline-offset: 2px; }
   .menu-item, .btn, .duo img { transition: none; }
   .menu-item:hover { transform: none; }
 }
+
+/* ---------- Popup (Contact us) ---------- */
+button.menu-item { width: 100%; font-size: inherit; }
+.popup { width: min(420px, calc(100vw - 32px)); border: 2px solid var(--ink); border-radius: 3px; padding: 26px 24px 22px; color: var(--ink); background: var(--paper); background-image: radial-gradient(ellipse at 20% 10%, var(--page-light), transparent 60%), radial-gradient(ellipse at 90% 90%, var(--page-stain), transparent 55%); box-shadow: 0 10px 40px rgba(0,0,0,.6), inset 0 0 60px var(--page-inset); }
+.popup::backdrop { background: rgba(0,0,0,.6); }
+.popup h3 { text-align: center; font-size: 22px; }
+.popup .menu-list { margin: 16px auto 18px; }

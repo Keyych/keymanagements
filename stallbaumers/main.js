@@ -26,3 +26,11 @@
   window.addEventListener('hashchange', () => { const s = fromHash(); if (s) setSide(s, true); });
   setSide(root.classList.contains('mr') ? 'mr' : 'mrs', !!fromHash());
 })();
+
+// Popups: a button with data-open-popup="id" opens the matching <dialog>.
+document.querySelectorAll('[data-open-popup]').forEach(button => {
+  const popup = document.getElementById(button.dataset.openPopup);
+  if (!popup || !popup.showModal) return;
+  button.addEventListener('click', () => popup.showModal());
+  popup.addEventListener('click', e => { if (e.target === popup || e.target.closest('[data-close-popup]')) popup.close(); });
+});
