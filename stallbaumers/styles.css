@@ -188,3 +188,6 @@ button.menu-item { width: 100%; font-size: inherit; }
 .popup::backdrop { background: rgba(0,0,0,.6); }
 .popup h3 { text-align: center; font-size: 22px; }
 .popup .menu-list { margin: 16px auto 18px; }
+.menu-item.static { cursor: default; }
+.menu-item.static:hover { transform: none; }
+.menu-item.primary.static:hover { background: var(--ink); }
