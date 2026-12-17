@@ -1,0 +1,32 @@
+/* Ivy around the page edge, as on digital-apothecary.org (same artwork, drawing and growth animation). */
+.paper-vines { position: relative; overflow: visible; padding: 86px clamp(92px, 11vw, 118px) 78px; }
+.paper-vines > *:not(.vine-decoration) { position: relative; z-index: 3; }
+.vine-decoration { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 2; isolation: isolate; }
+.vine-decoration::before, .vine-decoration::after { content: ''; position: absolute; pointer-events: none; z-index: -1; }
+.vine-decoration::before { inset: 12px; border: 1px solid #49684f47; }
+.vine-decoration::after { inset: 18px; border: 1px solid #aa8d5540; }
+.vine-art { display: block; width: 100%; height: 100%; overflow: visible; }
+.vine-stem, .vine-tendril { fill: none; stroke: #315844; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.vine-stem { stroke-width: 2.1; }
+.vine-thread { stroke-width: 1; stroke: #587254; opacity: .6; }
+.vine-tendril { stroke-width: 1; opacity: .85; }
+.vine-leaf { transform-origin: 0 0; transform: scale(.03) rotate(-24deg); opacity: 0; }
+.vines-growing .vine-stem { animation: ivy-stem-grow 3.45s linear both; }
+.vines-growing .vine-leaf { animation: ivy-leaf-open .7s var(--grow-delay) cubic-bezier(.2,.65,.35,1) both; }
+.vines-growing .vine-tendril { animation: ivy-stem-grow .6s var(--grow-delay) ease-out both; }
+.vines-grown .vine-stem, .vines-grown .vine-tendril { animation: none; stroke-dashoffset: 0; }
+.vines-grown .vine-leaf { animation: none; transform: none; opacity: 1; }
+@keyframes ivy-stem-grow { to { stroke-dashoffset: 0; } }
+@keyframes ivy-leaf-open { to { transform: none; opacity: 1; } }
+@media (max-width: 640px) {
+  .paper-vines { padding: 58px 52px 54px; }
+  .vine-decoration::before { inset: 7px; }
+  .vine-decoration::after { inset: 11px; }
+  .vine-stem { stroke-width: 1.35; }
+  .vine-tendril { stroke-width: .8; }
+  .paper-vines .sides { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-vines .vine-stem, .paper-vines .vine-tendril { animation: none !important; stroke-dashoffset: 0; }
+  .paper-vines .vine-leaf { animation: none !important; transform: none !important; opacity: 1; }
+}
