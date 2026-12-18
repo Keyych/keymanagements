@@ -26,14 +26,16 @@
     <div class="entry">
       <h2>Monster Survival Guide</h2>
       <div class="duo solo"><img class="card-mr" src="/img/card-mr.jpg" alt="Mr. Stallbaumer: a silhouette in a long fur-collared coat, holding up a lit lantern" width="667" height="1000"></div>
-      <nav class="menu-list" aria-label="Monster Survival Guide links">
-        <a class="menu-item" href="https://monster-survival-guide.com/" target="_blank" rel="noopener"><b>The website</b><small>monster-survival-guide.com</small></a>
-        <a class="menu-item" href="https://www.youtube.com/@MonsterSurvivalGuide" target="_blank" rel="noopener"><b>YouTube</b><small>@MonsterSurvivalGuide</small></a>
-        <a class="menu-item" href="https://www.instagram.com/monstersurvivalguide/" target="_blank" rel="noopener"><b>Instagram</b><small>@monstersurvivalguide</small></a>
-        <a class="menu-item" href="https://x.com/Stallbaumer_" target="_blank" rel="noopener"><b>X</b><small>@Stallbaumer_</small></a>
-        <a class="menu-item" href="https://www.facebook.com/profile.php?id=61597769637401" target="_blank" rel="noopener"><b>Facebook</b><small>Monster Survival Guide on Facebook</small></a>
-        <a class="menu-item" href="https://www.tiktok.com/@mikinkey" target="_blank" rel="noopener"><b>TikTok</b><small>@mikinkey</small></a>
+      <nav class="menu-list" aria-label="Monster Survival Guide">
+        <button class="menu-item" type="button" data-open-popup="game-popup"><b>Game</b></button>
+        <a class="menu-item" href="https://www.youtube.com/@MonsterSurvivalGuide" target="_blank" rel="noopener"><b>Monster Survival Guide YouTube</b><small>@MonsterSurvivalGuide</small></a>
+        <a class="menu-item" href="https://x.com/Stallbaumer_" target="_blank" rel="noopener"><b>Monster Survival Guide X</b><small>@Stallbaumer_</small></a>
       </nav>
+      <dialog class="popup" id="game-popup" aria-labelledby="game-popup-title">
+        <h3 id="game-popup-title">Game</h3>
+        <p class="center">In Progress</p>
+        <div class="row" style="justify-content:center"><button class="btn ghost" type="button" data-close-popup>Close</button></div>
+      </dialog>
     </div>
     <p class="small center" style="margin-top:28px">© 2026 The Stallbaumers</p>
   </main>
