@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.png?v=2" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="/fonts.css?v=2">
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -24,13 +24,36 @@
   <main id="main" class="page">
     <div class="topbar"><a class="link" href="/#mrs">← Menu</a><span class="label">Mrs. Stallbaumer</span></div>
     <div class="entry">
-      <h2>Services</h2>
+      <h2>Services Key provides</h2>
       <div class="duo solo"><img class="card-mrs" src="/img/card-mrs.jpg" alt="Mrs. Stallbaumer: a silhouette with a ponytail and satchel, reading an open book" width="667" height="1000"></div>
-      <div class="placeholder"><p>[Placeholder: Mrs. Stallbaumer’s Services. Replace this with your own words.]</p></div>
+      <nav class="menu-list" aria-label="Services Key provides">
+        <div class="menu-item static"><b>Social media manager</b></div>
+        <div class="menu-item static"><b>Video/Audio editing</b></div>
+        <div class="menu-item static"><b>Website building</b></div>
+        <div class="menu-item static"><b>AI video</b></div>
+        <div class="menu-item static"><b>Social media planners</b></div>
+        <button class="menu-item" type="button" data-open-popup="call-popup"><b>A quick call</b></button>
+      </nav>
+      <dialog class="popup" id="call-popup" aria-labelledby="call-popup-title">
+        <h3 id="call-popup-title">A quick call</h3>
+        <div data-step="1">
+          <p class="center">If you picked this then there's something deeper is wrong with you.</p>
+          <div class="row" style="justify-content:center"><button class="btn" type="button" data-next-step>Are you sure?</button></div>
+        </div>
+        <div data-step="2" hidden>
+          <div class="menu-list">
+            <div class="menu-item static"><b>Venting</b><small>30m</small></div>
+            <div class="menu-item static"><b>Pretend friend</b><small>30m</small></div>
+            <div class="menu-item static"><b>Emotional Support</b><small>1h</small></div>
+            <div class="menu-item static"><b>Boyfriend Interrogation</b><small>30m</small></div>
+          </div>
+        </div>
+        <div class="row" style="justify-content:center;margin-top:16px"><button class="btn ghost" type="button" data-close-popup>Close</button></div>
+      </dialog>
     </div>
     <p class="small center" style="margin-top:28px">© 2026 The Stallbaumers</p>
   </main>
 </div>
-<script src="/main.js?v=3"></script>
+<script src="/main.js?v=4"></script>
 </body>
 </html>

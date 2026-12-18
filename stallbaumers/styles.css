@@ -191,3 +191,7 @@ button.menu-item { width: 100%; font-size: inherit; }
 .menu-item.static { cursor: default; }
 .menu-item.static:hover { transform: none; }
 .menu-item.primary.static:hover { background: var(--ink); }
+.menu-item.static:hover { background: var(--item-bg); }
+.menu-item.primary.static:hover { background: var(--ink); }
+.popup p { margin: 14px 0 18px; }
+.popup [hidden] { display: none; }

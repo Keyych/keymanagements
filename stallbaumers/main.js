@@ -33,4 +33,8 @@ document.querySelectorAll('[data-open-popup]').forEach(button => {
   if (!popup || !popup.showModal) return;
   button.addEventListener('click', () => popup.showModal());
   popup.addEventListener('click', e => { if (e.target === popup || e.target.closest('[data-close-popup]')) popup.close(); });
+  // Two-step popups: "data-next-step" swaps step 1 for step 2; closing puts step 1 back.
+  const steps = n => popup.querySelectorAll('[data-step]').forEach(el => { el.hidden = el.dataset.step !== n; });
+  const next = popup.querySelector('[data-next-step]');
+  if (next) { next.addEventListener('click', () => steps('2')); popup.addEventListener('close', () => steps('1')); }
 });
