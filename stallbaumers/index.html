@@ -34,7 +34,7 @@
     <nav class="menu-list only-mrs" aria-label="Mrs. Stallbaumer’s menu">
       <a class="menu-item primary" href="/mrs/services/"><b>Services</b></a>
       <a class="menu-item" href="/mrs/socials/"><b>Socials</b></a>
-      <a class="menu-item" href="/mrs/online-courses/"><b>Online Courses</b></a>
+      <button class="menu-item" type="button" data-open-popup="courses-popup"><b>Online Courses</b></button>
       <a class="menu-item" href="/mrs/digital-apothecary/"><b>Digital Apothecary</b></a>
       <a class="menu-item" href="/mrs/monster-survival-guide/"><b>Monster Survival Guide</b></a>
       <a class="menu-item" href="/mrs/collaborations/"><b>Collaborations</b></a>
@@ -48,6 +48,11 @@
       <a class="menu-item" href="/mr/side-projects/"><b>Side Projects</b></a>
       <a class="menu-item" href="/mr/bean-games/"><b>Bean Games</b></a>
     </nav>
+    <dialog class="popup" id="courses-popup" aria-labelledby="courses-popup-title">
+      <h3 id="courses-popup-title">Online Courses</h3>
+      <p class="center">Coming soon</p>
+      <div class="row" style="justify-content:center"><button class="btn ghost" type="button" data-close-popup>Close</button></div>
+    </dialog>
     <p class="small center">© 2026 The Stallbaumers</p>
   </main>
 </div>
