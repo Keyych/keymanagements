@@ -1,0 +1,14 @@
+/* Bean Games page: the cave background from mini-beans.com (same floor tile, wash and drifting beans). */
+html.cave, html.cave body { background: #0B080D; }
+html.cave body { background-image: url('img/cave-tile.png'); background-size: 180px 180px; }
+/* The tile is far too loud at full strength, so it sits under a wash of the void colour. */
+html.cave body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(232,163,61,.13), transparent 62%),
+    linear-gradient(rgba(11,8,13,.90), rgba(11,8,13,.965) 40%, rgba(11,8,13,.99));
+}
+#drift { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+html.cave #app { position: relative; z-index: 1; }
+/* The page sits straight on the cave, as content does on mini-beans.com. */
+html.cave .page { background: none; box-shadow: none; }
