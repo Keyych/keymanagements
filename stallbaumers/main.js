@@ -18,8 +18,11 @@
     if (remember) try { localStorage.setItem('sb-side', side); } catch (e) {}
   };
 
+  let sideBusyUntil = 0;
   buttons.forEach(b => b.addEventListener('click', e => {
     e.preventDefault();
+    if (performance.now() < sideBusyUntil) return;       // rate limit: one switch per 350ms
+    sideBusyUntil = performance.now() + 350;
     setSide(b.dataset.side, true);
     history.replaceState(null, '', location.pathname + location.search + '#' + b.dataset.side);
   }));
@@ -31,10 +34,24 @@
 document.querySelectorAll('[data-open-popup]').forEach(button => {
   const popup = document.getElementById(button.dataset.openPopup);
   if (!popup || !popup.showModal) return;
-  button.addEventListener('click', () => popup.showModal());
-  popup.addEventListener('click', e => { if (e.target === popup || e.target.closest('[data-close-popup]')) popup.close(); });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let busyUntil = 0;
+  // Rate limit: a press is ignored while the popup is still arriving or leaving, so hammering a
+  // button cannot stack or restart the animation.
+  const free = ms => { const now = performance.now(); if (now < busyUntil) return false; busyUntil = now + ms; return true; };
+  const open = () => { if (popup.open || !free(420)) return; popup.classList.remove('closing'); popup.showModal(); };
+  const close = () => {
+    if (!popup.open || popup.classList.contains('closing')) return;
+    if (calm.matches) { popup.close(); return; }
+    busyUntil = performance.now() + 200;
+    popup.classList.add('closing');                      // the exit is shorter than the entrance
+    setTimeout(() => { popup.close(); popup.classList.remove('closing'); }, 130);
+  };
+  button.addEventListener('click', open);
+  popup.addEventListener('click', e => { if (e.target === popup || e.target.closest('[data-close-popup]')) close(); });
+  popup.addEventListener('cancel', e => { e.preventDefault(); close(); });   // Escape leaves the same way
   // Two-step popups: "data-next-step" swaps step 1 for step 2; closing puts step 1 back.
   const steps = n => popup.querySelectorAll('[data-step]').forEach(el => { el.hidden = el.dataset.step !== n; });
   const next = popup.querySelector('[data-next-step]');
-  if (next) { next.addEventListener('click', () => steps('2')); popup.addEventListener('close', () => steps('1')); }
+  if (next) { next.addEventListener('click', () => { if (free(300)) steps('2'); }); popup.addEventListener('close', () => steps('1')); }
 });

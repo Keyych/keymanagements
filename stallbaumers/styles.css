@@ -65,10 +65,7 @@ html, body {
   border-radius: 3px;
   box-shadow: 0 10px 40px rgba(0,0,0,.6), inset 0 0 80px var(--page-inset);
   padding: 32px clamp(18px, 4vw, 44px);
-  animation: fadeIn .35s ease;
 }
-
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 h1, h2, h3 { font-family: var(--type); font-weight: normal; letter-spacing: .02em; margin: 0 0 .4em; }
 h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.05; }
@@ -99,7 +96,7 @@ p { font-size: 19px; line-height: 1.5; margin: 0 0 1em; }
   display: inline-flex;
   align-items: center;
   cursor: pointer;
-  transition: transform .1s, background .2s, color .2s, border-color .2s;
+  transition: transform .1s ease-in-out, background .2s ease-in-out, color .2s ease-in-out, border-color .2s ease-in-out;
 }
 .btn:hover { background: var(--blood); border-color: var(--blood); }
 .btn:active { transform: translateY(1px); }
@@ -132,7 +129,7 @@ a.link:focus-visible { outline: 3px solid var(--blood); outline-offset: 2px; }
 
 /* ---------- The two of them ---------- */
 .duo { display: flex; justify-content: center; gap: 4%; margin: 10px 0 18px; }
-.duo img { width: 34%; max-width: 260px; aspect-ratio: 2 / 3; height: auto; object-fit: cover; border: 1px solid var(--ink-soft); transition: opacity .3s, transform .3s, filter .3s; }
+.duo img { width: 34%; max-width: 260px; aspect-ratio: 2 / 3; height: auto; object-fit: cover; border: 1px solid var(--ink-soft); transition: opacity .3s ease-in-out, transform .3s ease-in-out, filter .3s ease-in-out; }
 .duo.small-duo img { width: 22%; }
 /* The side that is open steps forward. */
 :root:not(.mr) .duo .card-mr, :root.mr .duo .card-mrs { opacity: .6; transform: scale(.93); filter: saturate(.7); }
@@ -151,7 +148,7 @@ a.link:focus-visible { outline: 3px solid var(--blood); outline-offset: 2px; }
 
 /* ---------- Main menu ---------- */
 .menu-list { display: grid; gap: 10px; max-width: 460px; margin: 22px auto; }
-.menu-item { display: grid; align-content: center; gap: 2px; text-align: left; padding: 14px 18px; min-height: 56px; border: 2px solid var(--ink); background: var(--item-bg); color: var(--ink); font-family: var(--type); cursor: pointer; text-decoration: none; transition: background .15s, transform .15s; }
+.menu-item { display: grid; align-content: center; gap: 2px; text-align: left; padding: 14px 18px; min-height: 56px; border: 2px solid var(--ink); background: var(--item-bg); color: var(--ink); font-family: var(--type); cursor: pointer; text-decoration: none; transition: background .15s ease-in-out, transform .15s ease-in-out; }
 .menu-item b { font-size: 19px; font-weight: normal; }
 .menu-item small { font-size: 13px; color: var(--ink-soft); }
 .menu-item:hover { background: var(--item-hover); transform: translateX(3px); }
@@ -202,3 +199,76 @@ button.menu-item { width: 100%; font-size: inherit; }
 .policy li { margin-bottom: .4em; }
 .policy a.link, .small a.link { font-size: inherit; }
 .policy a.link { font-family: inherit; }
+
+/* ---------- Motion ----------
+   Rows arrive one after another. Things that move travel along a short arc, easing in and out (the
+   easing is baked into the keyframe stops, so the timing function is linear). Exits are shorter than
+   entrances. A popup starts at half size, never from nothing; its box moves first and its contents
+   catch up. Nothing overshoots or bounces. */
+@keyframes row-in {
+  0.0% { opacity: 0.00; transform: translate(-12.0px, 16.0px); }
+  12.5% { opacity: 0.08; transform: translate(-11.2px, 16.0px); }
+  25.0% { opacity: 0.28; transform: translate(-9.1px, 15.5px); }
+  37.5% { opacity: 0.57; transform: translate(-6.3px, 14.1px); }
+  50.0% { opacity: 0.90; transform: translate(-3.5px, 11.3px); }
+  62.5% { opacity: 1.00; transform: translate(-1.5px, 7.6px); }
+  75.0% { opacity: 1.00; transform: translate(-0.4px, 3.9px); }
+  87.5% { opacity: 1.00; transform: translate(-0.0px, 1.1px); }
+  100.0% { opacity: 1.00; transform: none; }
+}
+@keyframes popup-in {
+  0.0% { opacity: 0.00; transform: translate(22.0px, 30.0px) scale(0.500); }
+  12.5% { opacity: 0.08; transform: translate(20.5px, 29.9px) scale(0.521); }
+  25.0% { opacity: 0.28; transform: translate(16.7px, 29.1px) scale(0.578); }
+  37.5% { opacity: 0.57; transform: translate(11.5px, 26.4px) scale(0.658); }
+  50.0% { opacity: 0.90; transform: translate(6.4px, 21.2px) scale(0.750); }
+  62.5% { opacity: 1.00; transform: translate(2.7px, 14.3px) scale(0.842); }
+  75.0% { opacity: 1.00; transform: translate(0.7px, 7.3px) scale(0.922); }
+  87.5% { opacity: 1.00; transform: translate(0.1px, 2.0px) scale(0.979); }
+  100.0% { opacity: 1.00; transform: none; }
+}
+@keyframes detail-in {
+  0.0% { opacity: 0.00; transform: translate(-6.0px, 10.0px); }
+  12.5% { opacity: 0.08; transform: translate(-5.6px, 10.0px); }
+  25.0% { opacity: 0.28; transform: translate(-4.5px, 9.7px); }
+  37.5% { opacity: 0.57; transform: translate(-3.1px, 8.8px); }
+  50.0% { opacity: 0.90; transform: translate(-1.8px, 7.1px); }
+  62.5% { opacity: 1.00; transform: translate(-0.7px, 4.8px); }
+  75.0% { opacity: 1.00; transform: translate(-0.2px, 2.4px); }
+  87.5% { opacity: 1.00; transform: translate(-0.0px, 0.7px); }
+  100.0% { opacity: 1.00; transform: none; }
+}
+@keyframes popup-out { to { opacity: 0; transform: scale(.94); } }
+@keyframes dim-in { from { opacity: 0; } }
+@keyframes dim-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; } }
+
+.page { animation: page-in .3s ease-in-out; }
+.menu-list > * { animation: row-in .36s linear backwards; animation-delay: calc(var(--row, 0) * 55ms); }
+.menu-list > :nth-child(2) { --row: 1; } .menu-list > :nth-child(3) { --row: 2; } .menu-list > :nth-child(4) { --row: 3; }
+.menu-list > :nth-child(5) { --row: 4; } .menu-list > :nth-child(6) { --row: 5; } .menu-list > :nth-child(7) { --row: 6; }
+.menu-list > :nth-child(8) { --row: 7; }
+
+/* Popup: the box first (260ms), then the details (from 120ms on, row by row). */
+.popup[open] { animation: popup-in .26s linear backwards; }
+.popup[open]::backdrop { animation: dim-in .26s ease-in-out both; }
+.popup[open] > h3, .popup[open] > p, .popup[open] > div > p, .popup[open] > .row, .popup[open] > div > .row { animation: detail-in .3s linear backwards; animation-delay: .12s; }
+.popup[open] > .row:last-child { animation-delay: .3s; }
+.popup .menu-list > * { animation-delay: calc(.16s + var(--row, 0) * 55ms); }
+/* Leaving takes about half as long as arriving. */
+.popup.closing { animation: popup-out .13s ease-in-out both; }
+.popup.closing::backdrop { animation: dim-out .13s ease-in-out both; }
+.popup.closing * { animation: none; }
+.popup::backdrop { background: rgba(0,0,0,.68); }
+
+/* Every page connects to the next: the paper stays put and the button you pressed becomes the title. */
+@view-transition { navigation: auto; }
+.page { view-transition-name: page; }
+::view-transition-group(*) { animation-duration: .34s; animation-timing-function: ease-in-out; }
+::view-transition-old(*) { animation-duration: .14s; animation-timing-function: ease-in-out; }
+::view-transition-new(*) { animation-duration: .3s; animation-timing-function: ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .page, .menu-list > *, .popup[open], .popup[open]::backdrop, .popup[open] *, .popup.closing, .popup.closing::backdrop { animation: none !important; }
+}
