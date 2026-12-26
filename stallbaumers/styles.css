@@ -195,3 +195,10 @@ button.menu-item { width: 100%; font-size: inherit; }
 .menu-item.primary.static:hover { background: var(--ink); }
 .popup p { margin: 14px 0 18px; }
 .popup [hidden] { display: none; }
+
+/* ---------- Policy pages ---------- */
+.policy h3 { margin-top: 28px; }
+.policy ul { font-size: 19px; line-height: 1.5; margin: 0 0 1em; padding-left: 1.2em; }
+.policy li { margin-bottom: .4em; }
+.policy a.link, .small a.link { font-size: inherit; }
+.policy a.link { font-family: inherit; }
