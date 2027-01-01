@@ -23,7 +23,7 @@
     <div class="topbar"><a class="link" href="/">← Menu</a><span class="label"><span class="only-mrs">Mrs. Stallbaumer’s side</span><span class="only-mr">Mr. Stallbaumer’s side</span></span></div>
     <div class="entry">
       <h2>UI states</h2>
-      <p class="states-note">Preview only. These seven panels are the states used on the site. Switch sides to see both papers.</p>
+      <p class="states-note">Preview only. Switch sides to hear both voices. The live panels use these same lines.</p>
       <nav class="sides" aria-label="Whose side">
         <a class="btn" href="#mrs" data-side="mrs">Mrs. Stallbaumer</a>
         <a class="btn ghost" href="#mr" data-side="mr">Mr. Stallbaumer</a>
@@ -33,82 +33,82 @@
         <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><rect x="8" y="6" width="26" height="30" stroke="currentColor" stroke-width="1.4"/><path d="M13 14h16M13 20h12M13 26h14" stroke="currentColor" stroke-width="1.2"/><path d="M11 33c6-3 14 2 20-2" stroke="currentColor" stroke-width="1.1"/></svg></div>
         <div class="ui-state__copy">
           <p class="ui-state__kicker">State · empty</p>
-          <p class="ui-state__title">Coming soon</p>
-          <p class="ui-state__body">Online Courses are not listed yet. An empty list uses this same panel.</p>
+          <p class="ui-state__title"><span class="only-mrs">The page is blank for now.</span><span class="only-mr">Nothing in the lantern light yet.</span></p>
+          <p class="ui-state__body"><span class="only-mrs">Nothing is listed here yet. Online Courses still says Coming soon.</span><span class="only-mr">This list is still dark. Online Courses still says Coming soon.</span></p>
         </div>
-        <p class="ui-state__signoff">The Stallbaumers · Status: empty</p>
+        <p class="ui-state__signoff"><span class="only-mrs">Mrs. Stallbaumer · Status: empty</span><span class="only-mr">Mr. Stallbaumer · Status: empty</span></p>
       </div>
 
       <div class="ui-state ui-state--loading" data-ui-state="loading">
         <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="12" stroke="currentColor" stroke-width="1.3" opacity="0.35"/><path class="ui-state__spinner" d="M21 9a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
         <div class="ui-state__copy">
           <p class="ui-state__kicker">State · loading</p>
-          <p class="ui-state__title">The picture is still coming in.</p>
+          <p class="ui-state__title"><span class="only-mrs">The portrait is still developing…</span><span class="only-mr">The portrait is still in shadow…</span></p>
           <p class="ui-state__body">Shown when a portrait or the cover takes more than a moment.</p>
         </div>
-        <p class="ui-state__signoff">The Stallbaumers · Status: loading</p>
+        <p class="ui-state__signoff"><span class="only-mrs">Mrs. Stallbaumer · Status: loading</span><span class="only-mr">Mr. Stallbaumer · Status: loading</span></p>
       </div>
 
       <div class="ui-state ui-state--error" data-ui-state="error">
         <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M21 7 36 34H6L21 7Z" stroke="currentColor" stroke-width="1.5"/><path d="M21 17v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="29" r="1.2" fill="currentColor"/></svg></div>
         <div class="ui-state__copy">
           <p class="ui-state__kicker">State · error</p>
-          <p class="ui-state__title">The picture did not arrive.</p>
-          <p class="ui-state__body">The rest of the page is still here.</p>
+          <p class="ui-state__title"><span class="only-mrs">Mrs. Stallbaumer’s portrait got lost in the fog.</span><span class="only-mr">Mr. Stallbaumer’s portrait slipped into the dark.</span></p>
+          <p class="ui-state__body">Retry?</p>
           <div class="ui-state__actions"><button class="btn" type="button">Retry</button></div>
         </div>
-        <p class="ui-state__signoff">The Stallbaumers · Status: error</p>
+        <p class="ui-state__signoff"><span class="only-mrs">Mrs. Stallbaumer · Status: error</span><span class="only-mr">Mr. Stallbaumer · Status: error</span></p>
       </div>
 
       <div class="ui-state ui-state--success" data-ui-state="success">
         <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="13" stroke="currentColor" stroke-width="1.4"/><path d="M14 21.5 19 27l10-12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="ui-state__copy">
           <p class="ui-state__kicker">State · success</p>
-          <p class="ui-state__title">The picture is here.</p>
-          <p class="ui-state__body">Shown after Retry brings a portrait back.</p>
+          <p class="ui-state__title"><span class="only-mrs">The portrait developed.</span><span class="only-mr">The portrait is back in the light.</span></p>
+          <p class="ui-state__body"><span class="only-mrs">It came back on the second try.</span><span class="only-mr">The lantern found it on the second try.</span></p>
         </div>
-        <p class="ui-state__signoff">The Stallbaumers · Status: success</p>
+        <p class="ui-state__signoff"><span class="only-mrs">Mrs. Stallbaumer · Status: success</span><span class="only-mr">Mr. Stallbaumer · Status: success</span></p>
       </div>
 
       <div class="ui-state ui-state--disabled" data-ui-state="disabled">
         <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><rect x="9" y="18" width="24" height="16" stroke="currentColor" stroke-width="1.4"/><path d="M15 18v-4a6 6 0 0 1 12 0v4" stroke="currentColor" stroke-width="1.4"/><path d="M21 24v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
         <div class="ui-state__copy">
           <p class="ui-state__kicker">State · disabled</p>
-          <p class="ui-state__title">This control is waiting.</p>
-          <p class="ui-state__body">Side buttons rest for a moment after a switch. Links that leave the site wait while you are offline. In-progress rows stay unpressable.</p>
+          <p class="ui-state__title"><span class="only-mrs">This waits a moment.</span><span class="only-mr">Hold on. This waits.</span></p>
+          <p class="ui-state__body"><span class="only-mrs">Side buttons rest after a switch. Outside links wait in the fog. In-progress rows stay shut.</span><span class="only-mr">Side buttons rest after a switch. Outside links wait in the dark. In-progress rows stay shut.</span></p>
           <div class="ui-state__actions"><button class="btn" type="button" disabled>Retry</button></div>
         </div>
-        <p class="ui-state__signoff">The Stallbaumers · Status: disabled</p>
+        <p class="ui-state__signoff"><span class="only-mrs">Mrs. Stallbaumer · Status: disabled</span><span class="only-mr">Mr. Stallbaumer · Status: disabled</span></p>
       </div>
 
       <div class="ui-state ui-state--offline" data-ui-state="offline">
         <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M8 18c7-7 19-7 26 0M12 23c5-5 13-5 18 0M16.5 28c2.4-2.4 6.6-2.4 9 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M10 32 32 10" stroke="currentColor" stroke-width="1.6"/></svg></div>
         <div class="ui-state__copy">
           <p class="ui-state__kicker">State · offline</p>
-          <p class="ui-state__title">You are offline.</p>
-          <p class="ui-state__body">A banner uses this panel. If a new page cannot load, <a class="link" href="/offline/">/offline/</a> is the fallback.</p>
+          <p class="ui-state__title"><span class="only-mrs">The fog took the line.</span><span class="only-mr">The lantern lost the path.</span></p>
+          <p class="ui-state__body"><span class="only-mrs">Open pages still work. Outside links wait until the path clears. If a new page cannot load, <a class="link" href="/offline/">/offline/</a> is the fallback.</span><span class="only-mr">Stay on this page. Outside links wait until the light returns. If a new page cannot load, <a class="link" href="/offline/">/offline/</a> is the fallback.</span></p>
         </div>
-        <p class="ui-state__signoff">The Stallbaumers · Status: offline</p>
+        <p class="ui-state__signoff"><span class="only-mrs">Mrs. Stallbaumer · Status: offline</span><span class="only-mr">Mr. Stallbaumer · Status: offline</span></p>
       </div>
 
       <div class="ui-state ui-state--skeleton" data-ui-state="skeleton">
         <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><rect x="8" y="8" width="26" height="6" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="18" width="20" height="6" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="28" width="24" height="6" stroke="currentColor" stroke-width="1.2"/></svg></div>
         <div class="ui-state__copy">
           <p class="ui-state__kicker">State · skeleton</p>
-          <p class="ui-state__title">Waiting for the picture.</p>
+          <p class="ui-state__title"><span class="only-mrs">The portrait is still a sketch.</span><span class="only-mr">The portrait is still in shadow.</span></p>
           <div class="ui-skeleton" aria-hidden="true">
             <div class="ui-skeleton__row"><span class="ui-skeleton__bar ui-skeleton__bar--author"></span><span class="ui-skeleton__bar ui-skeleton__bar--line"></span><span class="ui-skeleton__bar ui-skeleton__bar--short"></span></div>
             <div class="ui-skeleton__row"><span class="ui-skeleton__bar ui-skeleton__bar--author"></span><span class="ui-skeleton__bar ui-skeleton__bar--line"></span><span class="ui-skeleton__bar ui-skeleton__bar--short"></span></div>
             <div class="ui-skeleton__row"><span class="ui-skeleton__bar ui-skeleton__bar--author"></span><span class="ui-skeleton__bar ui-skeleton__bar--line"></span><span class="ui-skeleton__bar ui-skeleton__bar--short"></span></div>
           </div>
         </div>
-        <p class="ui-state__signoff">The Stallbaumers · Status: skeleton</p>
+        <p class="ui-state__signoff"><span class="only-mrs">Mrs. Stallbaumer · Status: skeleton</span><span class="only-mr">Mr. Stallbaumer · Status: skeleton</span></p>
       </div>
     </div>
     <p class="small center" style="margin-top:28px">© 2026 The Stallbaumers · <a class="link" href="/privacy/">Privacy</a></p>
   </main>
 </div>
 <script src="/main.js?v=5"></script>
-<script src="/ui-states.js?v=2"></script>
+<script src="/ui-states.js?v=3"></script>
 </body>
 </html>

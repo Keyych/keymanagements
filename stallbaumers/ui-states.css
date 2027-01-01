@@ -83,7 +83,7 @@
   box-shadow: 0 10px 40px rgba(0,0,0,.45);
 }
 
-/* Portrait and cover placeholders while pictures load. */
+/* Portrait and cover placeholders while they load. */
 .portrait-load { position: relative; display: block; width: 46%; max-width: 300px; flex: none; }
 .entry .solo .portrait-load { width: 46%; max-width: 300px; }
 .portrait-load img,

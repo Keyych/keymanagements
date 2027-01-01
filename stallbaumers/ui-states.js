@@ -35,7 +35,7 @@
         skeleton +
         (actions ? '<div class="ui-state__actions"></div>' : '') +
       '</div>' +
-      '<p class="ui-state__signoff">The Stallbaumers · Status: ' + kind + '</p>';
+      '<p class="ui-state__signoff">' + signoff(kind) + '</p>';
     if (actions) {
       const slot = el.querySelector('.ui-state__actions');
       (Array.isArray(actions) ? actions : [actions]).forEach(node => slot.appendChild(node));
@@ -46,8 +46,41 @@
   window.StallbaumerStates = { panel };
 
   const preview = document.body.hasAttribute('data-states-preview');
+  const isMr = () => document.documentElement.classList.contains('mr');
+  const COPY = {
+    mrs: {
+      who: 'Mrs. Stallbaumer',
+      emptyTitle: 'The page is blank for now.',
+      emptyBody: 'Nothing is listed here yet.',
+      loadingTitle: 'The portrait is still developing…',
+      loadingRetryTitle: 'Developing the portrait again…',
+      loadingRetryBody: 'The rest of the page is still here.',
+      errorTitle: 'Mrs. Stallbaumer’s portrait got lost in the fog.',
+      errorBody: 'Retry?',
+      successTitle: 'The portrait developed.',
+      successBody: 'It came back on the second try.',
+      offlineTitle: 'The fog took the line.',
+      offlineBody: 'Open pages still work. Outside links wait until the path clears.'
+    },
+    mr: {
+      who: 'Mr. Stallbaumer',
+      emptyTitle: 'Nothing in the lantern light yet.',
+      emptyBody: 'This list is still dark.',
+      loadingTitle: 'The portrait is still in shadow…',
+      loadingRetryTitle: 'Raising the lantern again…',
+      loadingRetryBody: 'The rest of the page is still here.',
+      errorTitle: 'Mr. Stallbaumer’s portrait slipped into the dark.',
+      errorBody: 'Retry?',
+      successTitle: 'The portrait is back in the light.',
+      successBody: 'The lantern found it on the second try.',
+      offlineTitle: 'The lantern lost the path.',
+      offlineBody: 'Stay on this page. Outside links wait until the light returns.'
+    }
+  };
+  const copy = () => COPY[isMr() ? 'mr' : 'mrs'];
+  const signoff = kind => copy().who + ' · Status: ' + kind;
 
-  // ----- Cover picture -----
+  // ----- Cover -----
   const cover = document.querySelector('.cover');
   if (cover && !preview) {
     const src = document.documentElement.classList.contains('mr') ? '/img/banner-night.jpg' : '/img/banner-day.jpg';
@@ -92,10 +125,11 @@
       wrap.removeAttribute('aria-busy');
       status.replaceChildren();
       if (retried) {
+        const c = copy();
         const ok = panel({
           kind: 'success',
-          title: 'The picture is here.',
-          body: 'It came through on the second try.',
+          title: c.successTitle,
+          body: c.successBody,
           compact: true
         });
         status.appendChild(ok);
@@ -117,18 +151,20 @@
         wrap.classList.remove('is-error');
         wrap.classList.add('is-waiting');
         wrap.setAttribute('aria-busy', 'true');
+        const c = copy();
         status.replaceChildren(panel({
           kind: 'loading',
-          title: 'Trying the picture again.',
-          body: 'The page is still here.',
+          title: c.loadingRetryTitle,
+          body: c.loadingRetryBody,
           compact: true
         }));
         img.src = original + (original.includes('?') ? '&' : '?') + 'retry=' + Date.now();
       });
+      const c = copy();
       status.replaceChildren(panel({
         kind: 'error',
-        title: 'The picture did not arrive.',
-        body: 'The rest of the page is still here.',
+        title: c.errorTitle,
+        body: c.errorBody,
         compact: true,
         actions: retry
       }));
@@ -142,7 +178,7 @@
         if (!wrap.classList.contains('is-waiting')) return;
         status.replaceChildren(panel({
           kind: 'loading',
-          title: 'The picture is still coming in.',
+          title: copy().loadingTitle,
           compact: true
         }));
       }, 280);
@@ -168,10 +204,11 @@
     if (preview) return;
     const items = [...list.children].filter(el => !el.classList.contains('ui-state'));
     if (items.length) return;
+    const c = copy();
     list.appendChild(panel({
       kind: 'empty',
-      title: 'Nothing listed here.',
-      body: 'This list is empty.',
+      title: c.emptyTitle,
+      body: c.emptyBody,
       compact: true
     }));
   });
@@ -210,13 +247,21 @@
   bannerHost.className = 'offline-banner';
   bannerHost.hidden = true;
   bannerHost.dataset.offlineBanner = '';
-  bannerHost.appendChild(panel({
-    kind: 'offline',
-    title: 'You are offline.',
-    body: 'Pages already open still work. Links that leave this site wait until the line is back.',
-    compact: true
-  }));
+  const paintBanner = () => {
+    const c = copy();
+    bannerHost.replaceChildren(panel({
+      kind: 'offline',
+      title: c.offlineTitle,
+      body: c.offlineBody,
+      compact: true
+    }));
+  };
+  paintBanner();
   document.body.appendChild(bannerHost);
+  window.addEventListener('hashchange', paintBanner);
+  document.querySelectorAll('.sides [data-side]').forEach(btn => {
+    btn.addEventListener('click', () => setTimeout(paintBanner, 0));
+  });
 
   const outbound = el => {
     if (!el || el.tagName !== 'A') return false;
