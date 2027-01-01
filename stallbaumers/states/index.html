@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI states · The Stallbaumers</title>
+<meta name="description" content="Preview of the seven interface states on The Stallbaumers.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120f0c">
+<link rel="canonical" href="https://stallbaumers.keymanagements.org/states/">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="/fonts.css?v=2">
+<link rel="stylesheet" href="/styles.css?v=7">
+<link rel="stylesheet" href="/ui-states.css?v=3">
+<script>(function(){var h=location.hash,m=h==="#mr"?"mr":h==="#mrs"?"mrs":null;try{m=m||localStorage.getItem("sb-side")}catch(e){}if(m==="mr")document.documentElement.classList.add("mr")})()</script>
+</head>
+<body data-states-preview>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="app">
+  <main id="main" class="page states-preview">
+    <div class="topbar"><a class="link" href="/">← Menu</a><span class="label"><span class="only-mrs">Mrs. Stallbaumer’s side</span><span class="only-mr">Mr. Stallbaumer’s side</span></span></div>
+    <div class="entry">
+      <h2>UI states</h2>
+      <p class="states-note">Preview only. These seven panels are the states used on the site. Switch sides to see both papers.</p>
+      <nav class="sides" aria-label="Whose side">
+        <a class="btn" href="#mrs" data-side="mrs">Mrs. Stallbaumer</a>
+        <a class="btn ghost" href="#mr" data-side="mr">Mr. Stallbaumer</a>
+      </nav>
+
+      <div class="ui-state ui-state--empty" data-ui-state="empty">
+        <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><rect x="8" y="6" width="26" height="30" stroke="currentColor" stroke-width="1.4"/><path d="M13 14h16M13 20h12M13 26h14" stroke="currentColor" stroke-width="1.2"/><path d="M11 33c6-3 14 2 20-2" stroke="currentColor" stroke-width="1.1"/></svg></div>
+        <div class="ui-state__copy">
+          <p class="ui-state__kicker">State · empty</p>
+          <p class="ui-state__title">Coming soon</p>
+          <p class="ui-state__body">Online Courses are not listed yet. An empty list uses this same panel.</p>
+        </div>
+        <p class="ui-state__signoff">The Stallbaumers · Status: empty</p>
+      </div>
+
+      <div class="ui-state ui-state--loading" data-ui-state="loading">
+        <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="12" stroke="currentColor" stroke-width="1.3" opacity="0.35"/><path class="ui-state__spinner" d="M21 9a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div class="ui-state__copy">
+          <p class="ui-state__kicker">State · loading</p>
+          <p class="ui-state__title">The picture is still coming in.</p>
+          <p class="ui-state__body">Shown when a portrait or the cover takes more than a moment.</p>
+        </div>
+        <p class="ui-state__signoff">The Stallbaumers · Status: loading</p>
+      </div>
+
+      <div class="ui-state ui-state--error" data-ui-state="error">
+        <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M21 7 36 34H6L21 7Z" stroke="currentColor" stroke-width="1.5"/><path d="M21 17v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="29" r="1.2" fill="currentColor"/></svg></div>
+        <div class="ui-state__copy">
+          <p class="ui-state__kicker">State · error</p>
+          <p class="ui-state__title">The picture did not arrive.</p>
+          <p class="ui-state__body">The rest of the page is still here.</p>
+          <div class="ui-state__actions"><button class="btn" type="button">Retry</button></div>
+        </div>
+        <p class="ui-state__signoff">The Stallbaumers · Status: error</p>
+      </div>
+
+      <div class="ui-state ui-state--success" data-ui-state="success">
+        <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="13" stroke="currentColor" stroke-width="1.4"/><path d="M14 21.5 19 27l10-12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="ui-state__copy">
+          <p class="ui-state__kicker">State · success</p>
+          <p class="ui-state__title">The picture is here.</p>
+          <p class="ui-state__body">Shown after Retry brings a portrait back.</p>
+        </div>
+        <p class="ui-state__signoff">The Stallbaumers · Status: success</p>
+      </div>
+
+      <div class="ui-state ui-state--disabled" data-ui-state="disabled">
+        <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><rect x="9" y="18" width="24" height="16" stroke="currentColor" stroke-width="1.4"/><path d="M15 18v-4a6 6 0 0 1 12 0v4" stroke="currentColor" stroke-width="1.4"/><path d="M21 24v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="ui-state__copy">
+          <p class="ui-state__kicker">State · disabled</p>
+          <p class="ui-state__title">This control is waiting.</p>
+          <p class="ui-state__body">Side buttons rest for a moment after a switch. Links that leave the site wait while you are offline. In-progress rows stay unpressable.</p>
+          <div class="ui-state__actions"><button class="btn" type="button" disabled>Retry</button></div>
+        </div>
+        <p class="ui-state__signoff">The Stallbaumers · Status: disabled</p>
+      </div>
+
+      <div class="ui-state ui-state--offline" data-ui-state="offline">
+        <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M8 18c7-7 19-7 26 0M12 23c5-5 13-5 18 0M16.5 28c2.4-2.4 6.6-2.4 9 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M10 32 32 10" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <div class="ui-state__copy">
+          <p class="ui-state__kicker">State · offline</p>
+          <p class="ui-state__title">You are offline.</p>
+          <p class="ui-state__body">A banner uses this panel. If a new page cannot load, <a class="link" href="/offline/">/offline/</a> is the fallback.</p>
+        </div>
+        <p class="ui-state__signoff">The Stallbaumers · Status: offline</p>
+      </div>
+
+      <div class="ui-state ui-state--skeleton" data-ui-state="skeleton">
+        <div class="ui-state__mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><rect x="8" y="8" width="26" height="6" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="18" width="20" height="6" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="28" width="24" height="6" stroke="currentColor" stroke-width="1.2"/></svg></div>
+        <div class="ui-state__copy">
+          <p class="ui-state__kicker">State · skeleton</p>
+          <p class="ui-state__title">Waiting for the picture.</p>
+          <div class="ui-skeleton" aria-hidden="true">
+            <div class="ui-skeleton__row"><span class="ui-skeleton__bar ui-skeleton__bar--author"></span><span class="ui-skeleton__bar ui-skeleton__bar--line"></span><span class="ui-skeleton__bar ui-skeleton__bar--short"></span></div>
+            <div class="ui-skeleton__row"><span class="ui-skeleton__bar ui-skeleton__bar--author"></span><span class="ui-skeleton__bar ui-skeleton__bar--line"></span><span class="ui-skeleton__bar ui-skeleton__bar--short"></span></div>
+            <div class="ui-skeleton__row"><span class="ui-skeleton__bar ui-skeleton__bar--author"></span><span class="ui-skeleton__bar ui-skeleton__bar--line"></span><span class="ui-skeleton__bar ui-skeleton__bar--short"></span></div>
+          </div>
+        </div>
+        <p class="ui-state__signoff">The Stallbaumers · Status: skeleton</p>
+      </div>
+    </div>
+    <p class="small center" style="margin-top:28px">© 2026 The Stallbaumers · <a class="link" href="/privacy/">Privacy</a></p>
+  </main>
+</div>
+<script src="/main.js?v=5"></script>
+<script src="/ui-states.js?v=2"></script>
+</body>
+</html>
